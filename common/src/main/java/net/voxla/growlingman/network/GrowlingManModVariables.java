@@ -1,5 +1,7 @@
 package net.voxla.growlingman.network;
 
+import net.minecraft.core.HolderGetter;
+
 import java.util.LinkedHashSet;
 import java.util.Set;
 import net.voxla.growlingman.port.bus.EventPriority;
@@ -38,7 +40,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.io.IOException;
 import java.util.List;
-import net.minecraft.core.HolderLookup;
 
 import net.voxla.growlingman.GrowlingManMod;
 import net.voxla.growlingman.port.PortUtil;
@@ -174,19 +175,19 @@ public class GrowlingManModVariables {
 			return legacy != null ? load(legacy, null) : new WorldVariables();
 		}, CompoundTag.CODEC.xmap(tag -> load(tag, null), data -> data.save(new CompoundTag(), null)), DataFixTypes.SAVED_DATA_WANDERING_TRADER);
 
-		public static WorldVariables load(CompoundTag tag, HolderLookup.Provider lookupProvider) {
+		public static WorldVariables load(CompoundTag tag, HolderGetter.Provider lookupProvider) {
 			WorldVariables data = new WorldVariables();
 			data.read(tag, lookupProvider);
 			return data;
 		}
 
-		public void read(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
+		public void read(CompoundTag nbt, HolderGetter.Provider lookupProvider) {
 			HasOneDayPassed = nbt.getBooleanOr("HasOneDayPassed", false);
 			IsDaytime = nbt.getBooleanOr("IsDaytime", false);
 			GMSpawnChance = nbt.getDoubleOr("GMSpawnChance", 0);
 		}
 
-		public CompoundTag save(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
+		public CompoundTag save(CompoundTag nbt, HolderGetter.Provider lookupProvider) {
 			nbt.putBoolean("HasOneDayPassed", HasOneDayPassed);
 			nbt.putBoolean("IsDaytime", IsDaytime);
 			nbt.putDouble("GMSpawnChance", GMSpawnChance);
@@ -223,19 +224,19 @@ public class GrowlingManModVariables {
 			return legacy != null ? load(legacy, null) : new MapVariables();
 		}, CompoundTag.CODEC.xmap(tag -> load(tag, null), data -> data.save(new CompoundTag(), null)), DataFixTypes.SAVED_DATA_WANDERING_TRADER);
 
-		public static MapVariables load(CompoundTag tag, HolderLookup.Provider lookupProvider) {
+		public static MapVariables load(CompoundTag tag, HolderGetter.Provider lookupProvider) {
 			MapVariables data = new MapVariables();
 			data.read(tag, lookupProvider);
 			return data;
 		}
 
-		public void read(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
+		public void read(CompoundTag nbt, HolderGetter.Provider lookupProvider) {
 			GMSpawnTimer = nbt.getDoubleOr("GMSpawnTimer", 0);
 			gmdev_overlay = nbt.getBooleanOr("gmdev_overlay", false);
 			GMCanKillPlayerTimer = nbt.getDoubleOr("GMCanKillPlayerTimer", 0);
 		}
 
-		public CompoundTag save(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
+		public CompoundTag save(CompoundTag nbt, HolderGetter.Provider lookupProvider) {
 			nbt.putDouble("GMSpawnTimer", GMSpawnTimer);
 			nbt.putBoolean("gmdev_overlay", gmdev_overlay);
 			nbt.putDouble("GMCanKillPlayerTimer", GMCanKillPlayerTimer);
@@ -277,7 +278,7 @@ public class GrowlingManModVariables {
 	}
 
 	// 1.21.5: SavedData has no save(CompoundTag) of its own any more
-	static CompoundTag saveData(SavedData data, HolderLookup.Provider lookupProvider) {
+	static CompoundTag saveData(SavedData data, HolderGetter.Provider lookupProvider) {
 		return data instanceof MapVariables mapVariables ? mapVariables.save(new CompoundTag(), lookupProvider) : ((WorldVariables) data).save(new CompoundTag(), lookupProvider);
 	}
 
@@ -286,7 +287,7 @@ public class GrowlingManModVariables {
 		public static final StreamCodec<RegistryFriendlyByteBuf, SavedDataSyncMessage> STREAM_CODEC = StreamCodec.of((RegistryFriendlyByteBuf buffer, SavedDataSyncMessage message) -> {
 			buffer.writeInt(message.dataType);
 			if (message.data != null)
-				buffer.writeNbt(saveData(message.data, buffer.registryAccess()));
+				buffer.writeNbt(saveData(message.data, buffer.registries()));
 		}, (RegistryFriendlyByteBuf buffer) -> {
 			int dataType = buffer.readInt();
 			CompoundTag nbt = buffer.readNbt();
@@ -294,9 +295,9 @@ public class GrowlingManModVariables {
 			if (nbt != null) {
 				data = dataType == 0 ? new MapVariables() : new WorldVariables();
 				if (data instanceof MapVariables mapVariables)
-					mapVariables.read(nbt, buffer.registryAccess());
+					mapVariables.read(nbt, buffer.registries());
 				else if (data instanceof WorldVariables worldVariables)
-					worldVariables.read(nbt, buffer.registryAccess());
+					worldVariables.read(nbt, buffer.registries());
 			}
 			return new SavedDataSyncMessage(dataType, data);
 		});
@@ -308,7 +309,7 @@ public class GrowlingManModVariables {
 
 		/** Client thread */
 		public static void handleData(final SavedDataSyncMessage message) {
-			HolderLookup.Provider registries = PortUtil.clientRegistries.get();
+			HolderGetter.Provider registries = PortUtil.clientRegistries.get();
 			if (message.data != null && registries != null) {
 				if (message.dataType == 0)
 					MapVariables.clientSide.read(saveData(message.data, registries), registries);
@@ -375,7 +376,7 @@ public class GrowlingManModVariables {
 			AnimalsKilledShortTime = input.getDoubleOr("AnimalsKilledShortTime", 0);
 		}
 
-		public CompoundTag serializeNBT(HolderLookup.Provider lookupProvider) {
+		public CompoundTag serializeNBT(HolderGetter.Provider lookupProvider) {
 			CompoundTag nbt = new CompoundTag();
 			nbt.putDouble("GMEventsTimer", GMEventsTimer);
 			nbt.putDouble("ScreenShakeTimer", ScreenShakeTimer);
@@ -396,7 +397,7 @@ public class GrowlingManModVariables {
 			return nbt;
 		}
 
-		public void deserializeNBT(HolderLookup.Provider lookupProvider, CompoundTag nbt) {
+		public void deserializeNBT(HolderGetter.Provider lookupProvider, CompoundTag nbt) {
 			GMEventsTimer = nbt.getDoubleOr("GMEventsTimer", 0);
 			ScreenShakeTimer = nbt.getDoubleOr("ScreenShakeTimer", 0);
 			DarkenOverlay = nbt.getDoubleOr("DarkenOverlay", 0);
@@ -424,9 +425,9 @@ public class GrowlingManModVariables {
 	public record PlayerVariablesSyncMessage(PlayerVariables data) implements CustomPacketPayload {
 		public static final Type<PlayerVariablesSyncMessage> TYPE = new Type<>(Identifier.fromNamespaceAndPath(GrowlingManMod.MODID, "player_variables_sync"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, PlayerVariablesSyncMessage> STREAM_CODEC = StreamCodec
-				.of((RegistryFriendlyByteBuf buffer, PlayerVariablesSyncMessage message) -> buffer.writeNbt(message.data().serializeNBT(buffer.registryAccess())), (RegistryFriendlyByteBuf buffer) -> {
+				.of((RegistryFriendlyByteBuf buffer, PlayerVariablesSyncMessage message) -> buffer.writeNbt(message.data().serializeNBT(buffer.registries())), (RegistryFriendlyByteBuf buffer) -> {
 					PlayerVariablesSyncMessage message = new PlayerVariablesSyncMessage(new PlayerVariables());
-					message.data.deserializeNBT(buffer.registryAccess(), buffer.readNbt());
+					message.data.deserializeNBT(buffer.registries(), buffer.readNbt());
 					return message;
 				});
 

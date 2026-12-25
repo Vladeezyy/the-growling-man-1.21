@@ -1,6 +1,7 @@
 package net.voxla.growlingman.client.screens;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -29,7 +30,7 @@ public class GMMarkedPlayerOverlay {
 
 			if (ShowMarkConditionProcedure.execute(entity)) {
 				GuiGraphicsExtractor guiGraphics = event.getGuiGraphics();
-				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MARK_TEXTURE, guiLeft + 126, guiTop + 57, 0.0F, 0.0F, 46, 18, 46, 18);
+				guiGraphics.blit(GuiPipeline.TEXTURED, MARK_TEXTURE, guiLeft + 126, guiTop + 57, 0.0F, 0.0F, 46, 18, 46, 18);
 			}
 		}
 	}

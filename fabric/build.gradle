@@ -50,7 +50,7 @@ loom {
             client()
             name 'NetClient'
             vmArg '-Dgrowling_man.netscene=true'
-            programArgs '--quickPlayMultiplayer', 'localhost:25565', '--username', 'Dev'
+            programArgs '--quickPlayMultiplayer', "localhost:${project.findProperty('netPort') ?: 25565}".toString(), '--username', 'Dev'
             runDir('run')
         }
         // tools/perf.sh LOADER=fabric

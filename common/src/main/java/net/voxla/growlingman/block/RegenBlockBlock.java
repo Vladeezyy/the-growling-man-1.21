@@ -1,5 +1,7 @@
 package net.voxla.growlingman.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -13,7 +15,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
@@ -38,7 +39,7 @@ public class RegenBlockBlock extends Block implements SimpleWaterloggedBlock, En
 		super(
 			net.voxla.growlingman.port.platform.Registrar.blockProps()
 				.instrument(NoteBlockInstrument.BASEDRUM)
-				.sound(SoundType.WOOL)
+				.sound(BlockSoundSets.WOOL)
 				.strength(70.0F)
 				.noCollision()
 				.noOcclusion()
@@ -78,7 +79,7 @@ public class RegenBlockBlock extends Block implements SimpleWaterloggedBlock, En
 	}
 
 	public FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, net.minecraft.util.RandomSource random) {

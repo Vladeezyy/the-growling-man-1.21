@@ -1,8 +1,8 @@
 package net.voxla.growlingman.client.screens;
 
+import net.minecraft.client.gui.GuiPipeline;
+
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
@@ -34,7 +34,7 @@ public class ClearMindOverlayOverlay {
 		}
 
 		if (ClearMindOverlayDisplayOverlayIngameProcedure.execute(entity)) {
-			event.getGuiGraphics().blit(RenderPipelines.GUI_TEXTURED, Identifier.parse("growling_man:textures/screens/cym_overlay.png"), 0, 0, 0.0F, 0.0F, w, h, w, h, ARGB.colorFromFloat(Mth.clamp((float)GrowlingManModVariables.of(entity) .cym_overlay_opacity / 150.0F, 0.0F, 1.0F), 1.0F, 1.0F, 1.0F));
+			event.getGuiGraphics().blit(GuiPipeline.TEXTURED, Identifier.parse("growling_man:textures/screens/cym_overlay.png"), 0, 0, 0.0F, 0.0F, w, h, w, h, ARGB.colorFromFloat(Math.clamp((float)GrowlingManModVariables.of(entity) .cym_overlay_opacity / 150.0F, 0.0F, 1.0F), 1.0F, 1.0F, 1.0F));
 		}
 
 	}

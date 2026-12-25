@@ -1,10 +1,12 @@
 package net.voxla.growlingman.fabric;
 
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 
 import net.minecraft.client.Minecraft;
@@ -36,7 +38,7 @@ public final class GrowlingManFabricClient implements ClientModInitializer {
 		GMBus.post(new EntityRenderersEvent.RegisterRenderers(new EntityRenderersEvent.RegisterRenderers.Sink() {
 			@Override
 			public <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
-				EntityRendererRegistry.register(type, provider);
+				Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
 			}
 		}));
 		GMBus.post(new RegisterKeyMappingsEvent(KeyMappingHelper::registerKeyMapping));
@@ -48,7 +50,7 @@ public final class GrowlingManFabricClient implements ClientModInitializer {
 				TomlConfigFile.reloadIfChanged();
 		});
 		ScreenEvents.AFTER_INIT.register((minecraft, screen, width, height) -> ScreenEvents.afterExtract(screen)
-				.register((s, guiGraphics, mouseX, mouseY, partialTick) -> GMBus.post(new ScreenEvent.Render.Post(s, guiGraphics))));
+				.register((s, guiGraphics) -> GMBus.post(new ScreenEvent.Render.Post(s, guiGraphics))));
 	}
 
 	private static <T extends CustomPacketPayload> void receive(FabricPlatform.Clientbound<T> packet) {

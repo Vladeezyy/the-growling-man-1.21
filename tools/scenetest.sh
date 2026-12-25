@@ -5,8 +5,9 @@
 cd "$(dirname "$0")/.."
 LOADER=${LOADER:-neoforge}
 case $LOADER in
-	neoforge) PROC='fml.modFolders=growling_man' ;;
-	fabric) PROC="$(basename "$PWD")/(fabric/)?\.gradle/loom-cache" ;;
+	# this checkout's own game only: other checkouts run at the same time
+	neoforge) PROC="fml\.modFolders=growling_man%%$(printf '%s' "$PWD" | sed 's/[.+]/\\&/g')/" ;;
+	fabric) PROC="fabric\.dli\.config=.*$(basename "$PWD" | sed 's/ /@@0020/g; s/[.+]/\\&/g')/" ;;
 	*) echo "LOADER must be neoforge or fabric"; exit 2 ;;
 esac
 LOG=build-scene-$LOADER.log

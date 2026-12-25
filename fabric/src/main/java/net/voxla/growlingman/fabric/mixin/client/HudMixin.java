@@ -1,6 +1,5 @@
 package net.voxla.growlingman.fabric.mixin.client;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
@@ -16,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Hud.class)
 abstract class HudMixin {
 	@Inject(method = "extractRenderState", at = @At("HEAD"))
-	private void growling_man$renderPre(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void growling_man$renderPre(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
 		GMBus.post(new RenderGuiEvent.Pre(guiGraphics));
 	}
 }

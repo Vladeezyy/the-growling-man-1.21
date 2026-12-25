@@ -1,6 +1,6 @@
 package net.voxla.growlingman.procedures;
 
-import com.mojang.brigadier.arguments.DoubleArgumentType;
+import net.minecraft.commands.arguments.DoubleArgument;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.world.entity.Entity;
@@ -9,7 +9,7 @@ import net.voxla.growlingman.network.GrowlingManModVariables;
 public class SetMarkedCommandProcedure {
 	public static void execute(CommandContext<CommandSourceStack> arguments, Entity entity) {
 		if (entity != null) {
-			double _setval = DoubleArgumentType.getDouble(arguments, "mark_number");
+			double _setval = DoubleArgument.getDouble(arguments, "mark_number");
 			{
 				GrowlingManModVariables.PlayerVariables _vars = GrowlingManModVariables.of(entity);
 				_vars.IsMarked = _setval;

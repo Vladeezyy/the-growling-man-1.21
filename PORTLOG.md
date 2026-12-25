@@ -60,3 +60,19 @@ Measured with `tools/perf.sh` (singleplayer, survival night, marked, a Growling 
   Growling Men only: those are searched.
 - MCreator syncs the variables after every write (several times per tick per player, every tick for the timers, to every
   player): one sync per tick with the latest values.
+
+## 26.3 → 26.4 (branch `mc/26.4`, NeoForge 26.4.1.5-beta, Fabric API 0.170.1, GeckoLib 5.6, 2026-12-25)
+Built against 26.4.1; one jar for 26.4 and 26.4.1. The knowledge base's `scripts/port_264.py`, then `tools/port_26_4.py`.
+- **Commands:** 26.4 converts the command tree when the server starts and refuses Brigadier's own argument types and any
+  `requires` that is not a `PermissionProviderCheck` (`Invalid argument type: double(...)`, `Unsupported predicate`; the
+  server does not start). `DoubleArgument` / `BooleanArgument` of `net.minecraft.commands.arguments`,
+  `Commands.hasPermission(...)` itself instead of a lambda around it.
+- Client registrations (renderers, screens, particles) are registry entries (`ClientRegistries`): NeoForge in the
+  `RegisterEvent`, Fabric with `Registry.register`. The HUD is drawn without a `DeltaTracker` (Fabric's `HudMixin`), NeoForge's
+  event is `RenderHudEvent`. Fabric's access widener no longer opens `MenuScreens.register` (gone).
+- GeckoLib 5.6: `AnimationController.initializeNewAnimation` also takes the `AnimatableManager`.
+- Tests: a server that crashes on start fails `servertest.sh`; every script stops only the game of its own checkout and has
+  its own port (`PORT`).
+
+Checks on 26.4.1, both loaders: server starts, scene 9/9, dedicated server with a client 4/4 (NeoForge) and 3/3 (Fabric).
+Both servers also start on 26.4 (NeoForge 26.4.0.34-beta, Fabric API 0.169.4).

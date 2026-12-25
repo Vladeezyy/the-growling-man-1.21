@@ -1,7 +1,7 @@
 package net.voxla.growlingman.command;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.DoubleArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -27,10 +27,10 @@ public class GMCommandsCommand {
 				(LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal(
 											"growling_man_dev"
 										)
-										.requires(s -> net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS).test(s)))
+										.requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS)))
 									.then(
 										Commands.literal("set_mark")
-											.then(Commands.argument("mark_number", DoubleArgumentType.doubleArg(0.0, 144000.0)).executes(arguments -> {
+											.then(Commands.argument("mark_number", DoubleArgument.doubleArg(0.0, 144000.0)).executes(arguments -> {
 												Level world = arguments.getSource().getLevel();
 												double x = ((CommandSourceStack)arguments.getSource()).getPosition().x();
 												double y = ((CommandSourceStack)arguments.getSource()).getPosition().y();
@@ -51,7 +51,7 @@ public class GMCommandsCommand {
 									))
 								.then(
 									Commands.literal("set_unmark")
-										.then(Commands.argument("unmark_number", DoubleArgumentType.doubleArg(0.0, 9000.0)).executes(arguments -> {
+										.then(Commands.argument("unmark_number", DoubleArgument.doubleArg(0.0, 9000.0)).executes(arguments -> {
 											Level world = arguments.getSource().getLevel();
 											double x = ((CommandSourceStack)arguments.getSource()).getPosition().x();
 											double y = ((CommandSourceStack)arguments.getSource()).getPosition().y();
@@ -72,7 +72,7 @@ public class GMCommandsCommand {
 								))
 							.then(
 								Commands.literal("set_closest_gm_ai")
-									.then(Commands.argument("ai_number", DoubleArgumentType.doubleArg(0.0, 25.0)).executes(arguments -> {
+									.then(Commands.argument("ai_number", DoubleArgument.doubleArg(0.0, 25.0)).executes(arguments -> {
 										Level world = arguments.getSource().getLevel();
 										double x = ((CommandSourceStack)arguments.getSource()).getPosition().x();
 										double y = ((CommandSourceStack)arguments.getSource()).getPosition().y();
@@ -93,7 +93,7 @@ public class GMCommandsCommand {
 							))
 						.then(
 							Commands.literal("set_spawn_timer")
-								.then(Commands.argument("spawn_time_number", DoubleArgumentType.doubleArg(25.0, 35.0)).executes(arguments -> {
+								.then(Commands.argument("spawn_time_number", DoubleArgument.doubleArg(25.0, 35.0)).executes(arguments -> {
 									Level world = arguments.getSource().getLevel();
 									double x = ((CommandSourceStack)arguments.getSource()).getPosition().x();
 									double y = ((CommandSourceStack)arguments.getSource()).getPosition().y();
@@ -112,7 +112,7 @@ public class GMCommandsCommand {
 									return 0;
 								}))
 						))
-					.then(Commands.literal("show_dev_overlay").then(Commands.argument("dev_overlay", BoolArgumentType.bool()).executes(arguments -> {
+					.then(Commands.literal("show_dev_overlay").then(Commands.argument("dev_overlay", BooleanArgument.bool()).executes(arguments -> {
 						Level world = arguments.getSource().getLevel();
 						double x = ((CommandSourceStack)arguments.getSource()).getPosition().x();
 						double y = ((CommandSourceStack)arguments.getSource()).getPosition().y();

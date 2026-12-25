@@ -160,7 +160,28 @@ public final class NeoForgePlatform implements Platform {
 
 	@Override
 	public void openMenu(ServerPlayer player, MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extraData) {
-		player.openMenu(provider, extraData);
+		// 26.4: the provider itself writes the extra data
+		player.openMenu(new MenuProvider() {
+			@Override
+			public net.minecraft.network.chat.Component getDisplayName() {
+				return provider.getDisplayName();
+			}
+
+			@Override
+			public AbstractContainerMenu createMenu(int id, net.minecraft.world.entity.player.Inventory inventory, net.minecraft.world.entity.player.Player opener) {
+				return provider.createMenu(id, inventory, opener);
+			}
+
+			@Override
+			public boolean shouldTriggerClientSideContainerClosingOnOpen() {
+				return provider.shouldTriggerClientSideContainerClosingOnOpen();
+			}
+
+			@Override
+			public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+				extraData.accept(buffer);
+			}
+		});
 	}
 
 	@Override

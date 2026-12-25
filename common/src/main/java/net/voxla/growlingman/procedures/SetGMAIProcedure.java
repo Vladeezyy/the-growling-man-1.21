@@ -1,7 +1,7 @@
 package net.voxla.growlingman.procedures;
 
 import net.voxla.growlingman.port.GMEntities;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
+import net.minecraft.commands.arguments.DoubleArgument;
 import com.mojang.brigadier.context.CommandContext;
 import java.util.Comparator;
 import net.minecraft.commands.CommandSourceStack;
@@ -21,7 +21,7 @@ public class SetGMAIProcedure {
 			.toList()) {
 			if (entityiterator instanceof GrowlingManEntity) {
 				if (entityiterator instanceof GrowlingManEntity _datEntSetI) {
-					_datEntSetI.getEntityData().set(GrowlingManEntity.DATA_AI, (int)DoubleArgumentType.getDouble(arguments, "ai_number"));
+					_datEntSetI.getEntityData().set(GrowlingManEntity.DATA_AI, (int)DoubleArgument.getDouble(arguments, "ai_number"));
 				}
 				break;
 			}

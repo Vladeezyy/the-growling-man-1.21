@@ -36,7 +36,7 @@ neoForge {
         netClient {
             client()
             systemProperty 'growling_man.netscene', 'true'
-            programArguments.addAll('--quickPlayMultiplayer', 'localhost:25565')
+            programArguments.addAll('--quickPlayMultiplayer', "localhost:${project.findProperty('netPort') ?: 25565}".toString())
         }
         // Server tick check (port/PerfScene): overworld and nether spawning, 20 Lurkers; -Pjfr: run/perf.jfr
         perf {

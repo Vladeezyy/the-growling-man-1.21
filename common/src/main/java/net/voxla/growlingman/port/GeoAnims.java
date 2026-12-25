@@ -7,6 +7,7 @@ import com.geckolib.animation.object.PlayState;
 import com.geckolib.animation.RawAnimation;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animatable.GeoAnimatable;
+import com.geckolib.animatable.manager.AnimatableManager;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
@@ -61,14 +62,14 @@ public final class GeoAnims {
 		}
 
 		@Override
-		protected void initializeNewAnimation(T animatable, GeoRenderState renderState, GeoModel<T> geoModel, double prevAnimSpeed, int prevTransitionTicks) {
+		protected void initializeNewAnimation(T animatable, GeoRenderState renderState, AnimatableManager<T> manager, GeoModel<T> geoModel, double prevAnimSpeed, int prevTransitionTicks) {
 			RawAnimation raw = getCurrentRawAnimation();
 			if (raw != null && !anyExists(raw, animatable, geoModel)) {
 				this.skipped = raw;
 				reset();
 				return;
 			}
-			super.initializeNewAnimation(animatable, renderState, geoModel, prevAnimSpeed, prevTransitionTicks);
+			super.initializeNewAnimation(animatable, renderState, manager, geoModel, prevAnimSpeed, prevTransitionTicks);
 		}
 
 		private static <T extends GeoAnimatable> boolean anyExists(RawAnimation raw, T animatable, GeoModel<T> geoModel) {
